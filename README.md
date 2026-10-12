@@ -84,7 +84,7 @@ npm run validate           # Validate resume.json
 npm run export:html        # Export to index.html (even theme)
 npm run export:pdf         # Export to assets/resume.pdf (custom theme)
 npm run export:tex         # Export to assets/resume.tex (LaTeX)
-npm run build:latex        # Compile the LaTeX document into assets/tex/resume.pdf
+npm run build:tex        # Compile the LaTeX document into assets/tex/resume.pdf
 npm run export             # Runs validate, export:html, export:pdf, export:tex, build:latex
 npm run serve              # Serve locally at http://localhost:3000
 npm run dev                # Export and serve
