@@ -166,6 +166,8 @@ __EXPERIENCE_SECTION__
 
 __EDUCATION_SECTION__
 
+__AWARDS_SECTION__
+
 __PROJECTS_SECTION__
 
 __PUBLICATIONS_SECTION__
@@ -232,6 +234,20 @@ if (Array.isArray(resume.education)) {
   edu = parts.join('\n\n');
 }
 
+// Awards
+let awards = '';
+if (Array.isArray(resume.awards)) {
+  const parts = [];
+  for (const a of resume.awards) {
+    let txt = '    \\resumeSubheading\n      {' + esc(a.title || '') + '}{' + esc(year(a.date || '')) + '}\n      {' + esc(a.awarder || '') + '}{}';
+    if (a.summary) {
+      txt += '\n      \\resumeItemListStart\n        \\resumeItem{' + esc(a.summary) + '}\n      \\resumeItemListEnd';
+    }
+    parts.push(txt);
+  }
+  awards = parts.join('\n\n');
+}
+
 // Projects
 let proj = '';
 if (Array.isArray(resume.projects)) {
@@ -284,6 +300,7 @@ const summarySection = summaryBody ? `\\section{Summary}\n  \\resumeSubHeadingLi
 
 const expSection = exp ? `\\section{Experience}\n  \\resumeSubHeadingListStart\n${exp}\n  \\resumeSubHeadingListEnd` : '';
 const eduSection = edu ? `\\section{Education}\n  \\resumeSubHeadingListStart\n${edu}\n  \\resumeSubHeadingListEnd` : '';
+const awardsSection = awards ? `\\section{Awards}\n  \\resumeSubHeadingListStart\n${awards}\n  \\resumeSubHeadingListEnd` : '';
 const projSection = proj ? `\\section{Projects}\n  \\resumeSubHeadingListStart\n${proj}\n  \\resumeSubHeadingListEnd` : '';
 const pubsSection = pubs ? `\\section{Publications}\n  \\resumeSubHeadingListStart\n${pubs}\n  \\resumeSubHeadingListEnd` : '';
 const skillsSection = skillsCompiled ? `\\section{Technical Skills}\n \\begin{itemize}[leftmargin=0.15in, label={}]\n    \\small{\\item{\n     ${skillsCompiled}\n    }}\n \\end{itemize}` : '';
@@ -298,6 +315,7 @@ const final = tpl
   .replace('__SUMMARY_SECTION__', summarySection)
   .replace('__EXPERIENCE_SECTION__', expSection)
   .replace('__EDUCATION_SECTION__', eduSection)
+  .replace('__AWARDS_SECTION__', awardsSection)
   .replace('__PROJECTS_SECTION__', projSection)
   .replace('__PUBLICATIONS_SECTION__', pubsSection)
   .replace('__SKILLS_SECTION__', skillsSection);
