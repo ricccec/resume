@@ -7,11 +7,9 @@
     "email": "riccardo.cecchi2@gmail.com",
     "phone": "(+39) 329-0693335",
     "url": "https://github.com/ricccec/",
-    "summary": "Software engineer with a background in research, and algorithm/data structure design. Skilled in Node.js, Electron, TypeScript and Java, with a growing interest in assembly and retro gaming development. Experienced in leading small teams.",
+    "summary": "As the son of a programmer, I've been writing code since my early teens — and shipping clean, well-designed software is still the part of the job I care about most.\n\nI started in research, with an MSc in Software Engineering and a year as a PhD researcher. When I moved into industry, I focused on designing and building evolutionary optimization algorithms — leading the delivery team at an AI startup. After five years freelancing, I now lead development of an agentic AI help desk assistant.",
     "location": {
-      "address": "Via delle Palme, 1",
-      "postalCode": "63065",
-      "city": "Ripatransone (AP)",
+      "city": "Montemonaco (AP)",
       "countryCode": "IT"
     },
     "profiles": [
@@ -32,11 +30,18 @@
       "location": "Start&Go s.r.l.",
       "position": "Software Engineer — AI Team",
       "startDate": "2026-03",
-      "summary": "Worked as a software engineer in the AI team focusing on UI/UX for chatbots.",
+      "summary": "Leading development of an agentic AI help desk assistant. Front-end and back-end services, LLM orchestration with LangGraph.",
       "highlights": [
-        "Assistant-UI",
-        "Shadcn",
-        "Chatbots"
+        "LangGraph",
+        "Node.js",
+        "React",
+        "Next.js",
+        "ServiceNow",
+        "OpenShift",
+        "Kubernetes",
+        "Jenkins",
+        "Splunk",
+        "SonarQube"
       ]
     },
     {
@@ -51,15 +56,15 @@
         "NestJS",
         "TypeScript",
         "React",
-		"Electron.js"
+        "Electron.js"
       ]
     },
     {
       "location": "Cyber Dyne s.r.l.",
-      "position": "Software Engineer - Team Lead",
+      "position": "Software Engineer — Team Lead",
       "startDate": "2016",
       "endDate": "2020",
-      "summary": "Designed and implemented multi-objective evolutionary optimization algorithms for the Kimeme platform; led the delivery team.",
+      "summary": "Built multi-objective evolutionary optimization solutions for production scheduling, logistics and industrial processes. Worked with large enterprise clients across several industries. Led the delivery team.",
       "highlights": [
         "Java",
         "MongoDB",
@@ -83,10 +88,10 @@
       "position": "PhD Researcher",
       "startDate": "2015",
       "endDate": "2016",
-      "summary": "Conducted research on wireless signal propagation in harsh environments, sensor technology, and digital control systems.",
+      "summary": "Conducted research on digital control systems, sensor technology and signal propagation in harsh environments.",
       "highlights": [
         "Python",
-        "HDL",
+        "VHDL",
         "FPGA",
         "LabView",
         "Matlab",
@@ -107,12 +112,20 @@
   ],
   "education": [
     {
-      "institution": "Università degli Studi dell’Aquila",
+      "institution": "Università degli Studi dell'Aquila",
       "area": "Software Engineering and Automation",
-      "studyType": "MSc",
+      "studyType": "MSc (Laurea Specialistica)",
       "startDate": "2013",
       "endDate": "2015",
-      "score": "Top honors (laude)"
+      "score": "110/110 cum laude"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Merit Scholarship",
+      "awarder": "Gran Sasso Science Institute (GSSI)",
+      "date": "2014",
+      "summary": "Merit-based scholarship awarded by the Gran Sasso Science Institute to students of the MSc programme at the Università dell'Aquila."
     }
   ],
   "projects": [
@@ -121,10 +134,12 @@
       "description": "A GBStudio-style IDE built on top of the pret/pokecrystal disassembly to edit game content and manage the full Game Boy ROM workflow.",
       "url": "https://github.com/ricccec/crystal-studio",
       "keywords": [
-        "Electron",
+        "Electron.js",
         "Vite",
         "React",
-        "TypeScript"
+        "TypeScript",
+        "Game Boy",
+        "RGBDS"
       ]
     }
   ],
@@ -139,24 +154,28 @@
   "skills": [
     {
       "name": "Languages",
-      "keywords": ["Java", "TypeScript", "Python", "C/C++", "SQL", "PHP", "VHDL"]
+      "keywords": ["Java", "TypeScript", "Python", "C/C++", "SQL", "VHDL", "Assembly (Game Boy)"]
     },
     {
       "name": "Frameworks",
-      "keywords": ["React", "Next.js", "NestJS", "Node.js", "Electron.js", "Tailwind CSS"]
+      "keywords": ["React", "Next.js", "NestJS", "Node.js", "Electron.js", "Tailwind CSS", "LangGraph"]
     },
     {
       "name": "Databases & Messaging",
       "keywords": ["MongoDB", "RabbitMQ"]
     },
     {
+      "name": "Infrastructure",
+      "keywords": ["Docker", "Kubernetes", "OpenShift", "Jenkins", "Splunk"]
+    },
+    {
       "name": "Developer Tools",
-      "keywords": ["Git", "Docker", "Jenkins", "SonarQube", "VS Code", "Eclipse"]
+      "keywords": ["Git", "SonarQube", "VS Code", "Eclipse"]
     }
   ],
   "meta": {
-    "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/sample.resume.json",
+    "canonical": "https://ricccec.github.io/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2017-12-24T15:53:00"
+    "lastModified": "2026-10-12T00:00:00"
   }
 }
