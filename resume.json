@@ -7,7 +7,7 @@
     "email": "riccardo.cecchi2@gmail.com",
     "phone": "(+39) 329-0693335",
     "url": "https://github.com/ricccec/",
-    "summary": "As the son of a programmer, I've been writing code since my early teens — and shipping clean, well-designed software is still the part of the job I care about most.\n\nI started in research, with an MSc in Software Engineering and a year as a PhD researcher. When I moved into industry, I focused on designing and building evolutionary optimization algorithms — leading the delivery team at an AI startup. After five years freelancing, I now lead development of an agentic AI help desk assistant.",
+    "summary": "I've been writing code since my early teens — and shipping clean, well-designed software is still the part of the job I care about most.\n\nI started in research, with an MSc in Software Engineering and a year as a PhD researcher. When I moved into industry, I focused on designing and building evolutionary optimization algorithms — leading the delivery team at an AI startup. After five years freelancing, I now lead development of an agentic AI help desk assistant.",
     "location": {
       "city": "Montemonaco (AP)",
       "countryCode": "IT"
@@ -77,6 +77,7 @@
       "location": "ERSistemi s.r.l.",
       "position": "Software Developer",
       "startDate": "2016",
+      "endDate": "2016",
       "summary": "Developed tools to support SCADA system operations for manufacturing.",
       "highlights": [
         "VBA",
@@ -103,6 +104,7 @@
       "location": "Università Politecnica delle Marche",
       "position": "Intern",
       "startDate": "2013",
+      "endDate": "2013",
       "summary": "Ported JVoiceXML VXML interpreter to Android.",
       "highlights": [
         "Android",
@@ -118,6 +120,14 @@
       "startDate": "2013",
       "endDate": "2015",
       "score": "110/110 cum laude"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Claude Certified Architect - Professional",
+      "issuer": "Anthropic",
+      "date": "2026-12",
+      "expiryDate": "2027-12"
     }
   ],
   "awards": [

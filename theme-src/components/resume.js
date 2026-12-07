@@ -44,6 +44,7 @@ export default function Resume(resume, { css, js } = {}) {
           ${Header(resume.basics)}
           ${Work(resume.work)}
           ${Education(resume.education)}
+          ${Certificates(resume.certificates)}
           ${Projects(resume.projects)}
           ${Publications(resume.publications)}
           ${Gdpr()}

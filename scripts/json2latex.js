@@ -29,10 +29,30 @@ function esc(s) {
     .replace(/\^/g, '\\textasciicircum{}');
 }
 
+const LEADING_YEAR = /^\d{4}/;
+
 function year(d) {
   if (!d) return '';
-  if (d.length >= 4) return d.slice(0,4);
-  return d;
+  const match = d.match(LEADING_YEAR);
+  return match ? match[0] : d;
+}
+
+const ONGOING_END_LABEL = 'Present';
+
+function formatWorkDateRange(startDate, endDate) {
+  const start = year(startDate || '');
+  const end = endDate ? year(endDate) : ONGOING_END_LABEL;
+  if (!start) return endDate ? end : '';
+  if (start === end) return start;
+  return `${start} -- ${end}`;
+}
+
+function formatMonthYear(d) {
+  return new Date(d).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+function formatCertificateExpiry(expiryDate) {
+  return expiryDate ? `Expires ${formatMonthYear(expiryDate)}` : '';
 }
 
 const resume = readJSON(inputPath);
@@ -166,6 +186,8 @@ __EXPERIENCE_SECTION__
 
 __EDUCATION_SECTION__
 
+__CERTIFICATES_SECTION__
+
 __AWARDS_SECTION__
 
 __PROJECTS_SECTION__
@@ -176,7 +198,7 @@ __SKILLS_SECTION__
 
 \\section{GDPR}
   \\resumeSubHeadingListStart
-    \\item{\\emph{Autorizzo il trattamento dei miei dati personali ai sensi dell'art. 13 Dlgs 196 del 30 giugno 2003 e dell'art. 13 GDPR (Regolamento UE 2016/679) ai fini della ricerca e selezione del personale.}}
+    \\item{\\emph{Autorizzo il trattamento dei miei dati personali ai sensi del Regolamento UE 2016/679 (GDPR) ai fini della ricerca e selezione del personale.}}
     \\item{\\today \\hfill __NAME__}
   \\resumeSubHeadingListEnd
 
@@ -195,9 +217,7 @@ let exp = '';
 if (Array.isArray(resume.work)) {
   const parts = [];
   for (const w of resume.work) {
-    const start = year(w.startDate || '');
-    const end = year(w.endDate || '');
-    const dates = start && end ? `${start} -- ${end}` : (start || end || '');
+    const dates = formatWorkDateRange(w.startDate, w.endDate);
     const title = esc(w.position || '');
     const employer = esc(w.location || '');
     
@@ -232,6 +252,17 @@ if (Array.isArray(resume.education)) {
     parts.push(txt);
   }
   edu = parts.join('\n\n');
+}
+
+// Certificates
+let certs = '';
+if (Array.isArray(resume.certificates)) {
+  const parts = [];
+  for (const c of resume.certificates) {
+    const expiry = formatCertificateExpiry(c.expiryDate);
+    parts.push('    \\resumeSubheading\n      {' + esc(c.name || '') + '}{' + expiry + '}\n      {' + esc(c.issuer || '') + '}{}');
+  }
+  certs = parts.join('\n\n');
 }
 
 // Awards
@@ -300,6 +331,7 @@ const summarySection = summaryBody ? `\\section{Summary}\n  \\resumeSubHeadingLi
 
 const expSection = exp ? `\\section{Experience}\n  \\resumeSubHeadingListStart\n${exp}\n  \\resumeSubHeadingListEnd` : '';
 const eduSection = edu ? `\\section{Education}\n  \\resumeSubHeadingListStart\n${edu}\n  \\resumeSubHeadingListEnd` : '';
+const certsSection = certs ? `\\section{Certifications}\n  \\resumeSubHeadingListStart\n${certs}\n  \\resumeSubHeadingListEnd` : '';
 const awardsSection = awards ? `\\section{Awards}\n  \\resumeSubHeadingListStart\n${awards}\n  \\resumeSubHeadingListEnd` : '';
 const projSection = proj ? `\\section{Projects}\n  \\resumeSubHeadingListStart\n${proj}\n  \\resumeSubHeadingListEnd` : '';
 const pubsSection = pubs ? `\\section{Publications}\n  \\resumeSubHeadingListStart\n${pubs}\n  \\resumeSubHeadingListEnd` : '';
@@ -315,6 +347,7 @@ const final = tpl
   .replace('__SUMMARY_SECTION__', summarySection)
   .replace('__EXPERIENCE_SECTION__', expSection)
   .replace('__EDUCATION_SECTION__', eduSection)
+  .replace('__CERTIFICATES_SECTION__', certsSection)
   .replace('__AWARDS_SECTION__', awardsSection)
   .replace('__PROJECTS_SECTION__', projSection)
   .replace('__PUBLICATIONS_SECTION__', pubsSection)
