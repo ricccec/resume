@@ -27,7 +27,7 @@
   },
   "work": [
     {
-      "location": "Start&Go s.r.l.",
+      "location": "JoinX S.r.l.",
       "position": "Software Engineer — AI Team",
       "startDate": "2026-03",
       "summary": "Leading development of an agentic AI help desk assistant. Front-end and back-end services, LLM orchestration with LangGraph.",
@@ -140,16 +140,35 @@
   ],
   "projects": [
     {
+      "name": "Codewright",
+      "description": "A Claude Code plugin that brings structure, discipline and maintainability to long-running agentic coding sessions on complex software projects.",
+      "url": "https://github.com/ricccec/codewright",
+      "keywords": [
+        "Claude Code",
+        "Python",
+        "Agentic workflows"
+      ]
+    },
+    {
       "name": "Crystal Studio",
-      "description": "A GBStudio-style IDE built on top of the pret/pokecrystal disassembly to edit game content and manage the full Game Boy ROM workflow.",
+      "description": "A plugin-based terminal IDE for Pokémon Gen-2 ROM hacking.",
       "url": "https://github.com/ricccec/crystal-studio",
       "keywords": [
-        "Electron.js",
-        "Vite",
-        "React",
-        "TypeScript",
-        "Game Boy",
-        "RGBDS"
+        "Python",
+        "Terminal UI",
+        "Plugin architecture",
+        "RGBDS",
+        "Game Boy"
+      ]
+    },
+    {
+      "name": "Terra Engine",
+      "description": "A lightweight, modular 2D game engine written from scratch, for building retro-inspired, tile-based RPGs.",
+      "url": "https://github.com/ricccec/terra-engine",
+      "keywords": [
+        "Java",
+        "Gradle",
+        "Game engine"
       ]
     }
   ],
